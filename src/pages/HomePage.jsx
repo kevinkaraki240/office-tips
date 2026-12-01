@@ -108,6 +108,19 @@ export default function HomePage() {
       </section>
 
       <section id="tips" className="mt-14 scroll-mt-20">
+        <section className="mt-10 rounded-2xl border border-rose-300/50 bg-rose-50 p-5 dark:border-rose-900 dark:bg-rose-950/40">
+            <h2 className="text-lg font-bold">Đang gặp sự cố?</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            Mất file chưa lưu, Excel báo lỗi, Outlook kẹt thư, Teams mất tiếng: xem các cách tự xử lý trước khi gọi IT.
+            </p>
+            <Link
+            to={`/?tag=${encodeURIComponent('sự cố')}#tips`}
+            onClick={() => setTimeout(scrollToTips, 50)}
+            className="mt-3 inline-block rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+            >
+            Xem các mẹo xử lý sự cố →
+            </Link>
+        </section>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-xl font-bold">Tất cả mẹo</h2>
           <div className="w-full max-w-xs text-sm">
