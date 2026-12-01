@@ -1,16 +1,8 @@
-import { APPS } from '../data/apps'
-import { LEVELS, sourceUrl } from '../lib/links'
+import { Link } from 'react-router-dom'
+import CopyButton from './CopyButton'
+import { APP_BY_ID, LEVELS, LEVEL_STYLE, sourceUrl } from '../lib/links'
 
-const APP_BY_ID = Object.fromEntries(APPS.map((a) => [a.id, a]))
-
-// Viết đủ chuỗi class để Tailwind nhận diện (không ghép chuỗi động)
-const LEVEL_STYLE = {
-  basic: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
-  intermediate: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
-  advanced: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
-}
-
-export default function TipCard({ tip, onTagClick }) {
+export default function TipCard({ tip }) {
   const app = APP_BY_ID[tip.app]
 
   return (
@@ -27,7 +19,11 @@ export default function TipCard({ tip, onTagClick }) {
         </span>
       </div>
 
-      <h3 className="mt-3 text-lg font-semibold leading-snug">{tip.title}</h3>
+      <h3 className="mt-3 text-lg font-semibold leading-snug">
+        <Link to={`/meo/${tip.id}`} className="hover:underline">
+          {tip.title}
+        </Link>
+      </h3>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{tip.summary}</p>
 
       {tip.shortcut && (
@@ -45,9 +41,12 @@ export default function TipCard({ tip, onTagClick }) {
       )}
 
       {tip.formula && (
-        <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-900 px-3 py-2 text-sm text-emerald-300">
-          <code>{tip.formula}</code>
-        </pre>
+        <div className="mt-3">
+          <pre className="overflow-x-auto rounded-lg bg-slate-900 px-3 py-2 text-sm text-emerald-300">
+            <code>{tip.formula}</code>
+          </pre>
+          <CopyButton text={tip.formula} label="Sao chép công thức" className="mt-2" />
+        </div>
       )}
 
       <details className="mt-3 text-sm">
@@ -63,24 +62,29 @@ export default function TipCard({ tip, onTagClick }) {
 
       <div className="mt-4 flex flex-wrap gap-1.5">
         {tip.tags.map((t) => (
-          <button
+          <Link
             key={t}
-            onClick={() => onTagClick(t)}
+            to={`/?tag=${encodeURIComponent(t)}`}
             className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
           >
             #{t}
-          </button>
+          </Link>
         ))}
       </div>
 
-      <a
-        href={sourceUrl(tip.q)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-4 text-sm font-medium text-excel underline underline-offset-2"
-      >
-        Xem nguồn chính thức ↗
-      </a>
+      <div className="mt-4 flex items-center justify-between text-sm font-medium">
+        <Link to={`/meo/${tip.id}`} className="text-slate-700 underline underline-offset-2 dark:text-slate-200">
+          Mở trang riêng
+        </Link>
+        <a
+          href={sourceUrl(tip.q)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-excel underline underline-offset-2"
+        >
+          Nguồn chính thức ↗
+        </a>
+      </div>
     </article>
   )
 }
