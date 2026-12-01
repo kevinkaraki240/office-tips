@@ -2,7 +2,7 @@
 
 Website tra cứu mẹo, phím tắt và công thức cho Word, Excel, PowerPoint, Outlook, Teams và OneNote, viết bằng tiếng Việt cho dân văn phòng.
 
-**Demo:** (thêm link Vercel sau khi deploy)
+**Demo:** https://office-tips.vercel.app/
 
 > Dự án cá nhân để học tập. Không liên kết với Microsoft. Nội dung do tác giả tự viết và có liên kết tới tài liệu chính thức; không sao chép bài của Microsoft.
 
