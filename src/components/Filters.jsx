@@ -6,9 +6,11 @@ export default function Filters({
   app, setApp,
   level, setLevel,
   tag, setTag,
+  favOnly, setFavOnly, favCount,
+  hideKnown, setHideKnown,
   count, onReset,
 }) {
-  const hasFilter = query || app || level || tag
+  const hasFilter = query || app || level || tag || favOnly || hideKnown
 
   return (
     <div className="space-y-4">
@@ -32,7 +34,7 @@ export default function Filters({
         ))}
       </div>
 
-      {/* Lọc theo mức độ + thẻ + số kết quả */}
+      {/* Mức độ, yêu thích, đã biết, số kết quả */}
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <select
           value={level}
@@ -45,6 +47,13 @@ export default function Filters({
             <option key={key} value={key}>{label}</option>
           ))}
         </select>
+
+        <Pill active={favOnly} onClick={() => setFavOnly(!favOnly)}>
+          ★ Yêu thích ({favCount})
+        </Pill>
+        <Pill active={hideKnown} onClick={() => setHideKnown(!hideKnown)}>
+          Ẩn mẹo đã biết
+        </Pill>
 
         {tag && (
           <button
@@ -71,6 +80,7 @@ function Pill({ active, onClick, children }) {
   return (
     <button
       onClick={onClick}
+      aria-pressed={active}
       className={
         'rounded-full border px-4 py-1.5 text-sm font-medium transition ' +
         (active

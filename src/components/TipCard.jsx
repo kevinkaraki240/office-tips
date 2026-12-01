@@ -1,12 +1,20 @@
 import { Link } from 'react-router-dom'
 import CopyButton from './CopyButton'
+import TipActions from './TipActions'
+import { useTipState } from '../hooks/useTipState'
 import { APP_BY_ID, LEVELS, LEVEL_STYLE, sourceUrl } from '../lib/links'
 
 export default function TipCard({ tip }) {
   const app = APP_BY_ID[tip.app]
+  const { isKnown } = useTipState()
 
   return (
-    <article className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <article
+      className={
+        'flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 ' +
+        (isKnown(tip.id) ? 'opacity-60' : '')
+      }
+    >
       <div className="flex items-center gap-2 text-xs font-semibold">
         <span
           className="rounded-md px-2 py-1 text-white"
@@ -70,6 +78,10 @@ export default function TipCard({ tip }) {
             #{t}
           </Link>
         ))}
+      </div>
+
+      <div className="mt-4">
+        <TipActions id={tip.id} />
       </div>
 
       <div className="mt-4 flex items-center justify-between text-sm font-medium">

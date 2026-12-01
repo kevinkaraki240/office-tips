@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import CopyButton from '../components/CopyButton'
+import TipActions from '../components/TipActions'
 import TipCard from '../components/TipCard'
 import NotFound from './NotFound'
 import { TIPS } from '../data/tips'
@@ -43,6 +44,10 @@ export default function TipPage() {
 
       <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight">{tip.title}</h1>
       <p className="mt-2 text-lg text-slate-600 dark:text-slate-300">{tip.summary}</p>
+
+      <div className="mt-4">
+        <TipActions id={tip.id} />
+      </div>
 
       {tip.shortcut && (
         <section className="mt-6 rounded-xl bg-slate-100 p-4 dark:bg-slate-800">
