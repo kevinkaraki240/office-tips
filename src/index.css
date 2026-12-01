@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Cho phép dùng class "dark" để đổi giao diện */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* "static" = luôn tạo đủ biến màu, kể cả khi chưa có class nào dùng tới */
+@theme static {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* Màu riêng cho từng ứng dụng (không dùng màu/logo gốc của Microsoft) */
+  --color-word: #2b6cb0;
+  --color-excel: #2f855a;
+  --color-powerpoint: #dd6b20;
+  --color-outlook: #3182ce;
+  --color-teams: #6b46c1;
+  --color-onenote: #9f4bb5;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
