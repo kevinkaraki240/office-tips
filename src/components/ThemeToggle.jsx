@@ -11,7 +11,7 @@ export default function ThemeToggle() {
     document.documentElement.classList.toggle('dark', next)
     try {
       localStorage.setItem('theme', next ? 'dark' : 'light')
-    } catch (e) {
+    } catch {
       // trình duyệt chặn lưu trữ thì bỏ qua, vẫn đổi được giao diện
     }
   }

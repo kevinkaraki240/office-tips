@@ -1,10 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>office-tips</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#2f855a" />
+    <meta
+      name="description"
+      content="Tổng hợp mẹo Word, Excel, PowerPoint, Outlook, Teams, OneNote bằng tiếng Việt: phím tắt, công thức, thủ thuật."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mẹo Office" />
+    <meta
+      property="og:description"
+      content="Mẹo, phím tắt và công thức Office bằng tiếng Việt, ngắn gọn, dễ tra cứu."
+    />
+    <title>Mẹo Office</title>
+    <script>
+      // Áp dụng giao diện sáng/tối trước khi trang hiện, tránh bị nháy màu
+      try {
+        var saved = localStorage.getItem('theme')
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
